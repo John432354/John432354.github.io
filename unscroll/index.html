@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unscroll — the social app that ends</title>
+<meta name="description" content="A calm, bounded social client: no infinite scroll, no recommendations. Only messages, stories and posts from people you follow.">
+<meta name="theme-color" content="#0b0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Unscroll">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+  <main id="view"></main>
+
+  <nav id="tabbar" aria-label="Main">
+    <button class="tab on" data-action="tab" data-tab="posts" aria-label="Posts">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Posts</span>
+    </button>
+    <button class="tab" data-action="tab" data-tab="stories" aria-label="Stories">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-13c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+      <span>Stories</span>
+    </button>
+    <button class="tab" data-action="tab" data-tab="messages" aria-label="Messages">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      <span class="dot" id="tab-msg-dot"></span>
+      <span>Messages</span>
+    </button>
+    <button class="tab" data-action="tab" data-tab="you" aria-label="You">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span>You</span>
+    </button>
+  </nav>
+</div>
+
+<div id="viewer" class="viewer" aria-hidden="true"></div>
+<div id="overlay"></div>
+<div id="toast" role="status"></div>
+
+<div class="onboard" id="onboard" role="dialog" aria-modal="true" aria-label="Welcome to Unscroll">
+  <div class="ob-card">
+    <div class="brandmark" style="width:44px;height:44px;border-radius:14px;margin-bottom:14px;background:var(--ring);display:grid;place-items:center;color:#fff">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M9.5 8.2a3.7 3.7 0 1 0 0 7.6 3.7 3.7 0 0 0 0-7.6Zm5 0a3.7 3.7 0 1 0 0 7.6 3.7 3.7 0 0 0 0-7.6Z"/><path d="M3.5 19.8 20.5 4.2"/></svg>
+    </div>
+    <h2>Unscroll</h2>
+    <p class="tag">A social app that ends. Three house rules:</p>
+    <ul class="ob-list">
+      <li><span class="n">1</span><span><b>No infinite scroll.</b> Posts arrive in batches you tap for, then the feed says “caught up” and stops.</span></li>
+      <li><span class="n">2</span><span><b>Only people you follow.</b> No recommendations, no suggested posts, no ads. Unfollow someone and they vanish from everything.</span></li>
+      <li><span class="n">3</span><span><b>Stories don’t roll.</b> Tap one, watch it end, then choose what — if anything — comes next.</span></li>
+    </ul>
+    <button class="btn primary block" data-action="ob-done">Got it — show me the feed</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
